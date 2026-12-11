@@ -1,5 +1,7 @@
 # PayGate USDT v2.9.0 — Non-Custodial 7-Chain Crypto Payment Gateway (USDT, USDC, ETH, BNB, POL, SOL, BTC), GitHub Action, x402 v2 & MCP Server
 
+**Need this integrated into your product?** [5-day stablecoin checkout integration sprint — $1,000, async, no calls ($500 kickoff)](https://chainguard-studio-production.up.railway.app/checkout-sprint).
+
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-PayGate%20x402%20%26%20Checkout%20Gate-10b981.svg)](https://github.com/marketplace/actions/paygate-x402-crypto-checkout-gate)
 [![CI](https://github.com/EzequielLech/paygate-usdt/actions/workflows/ci.yml/badge.svg)](https://github.com/EzequielLech/paygate-usdt/actions/workflows/ci.yml)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.EzequielLech%2Fpaygate--usdt-2563eb.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=EzequielLech)
@@ -48,6 +50,17 @@ jobs:
           amount-usd: "29"
           network: "base"
           title: "Pro License"
+```
+
+---
+
+## Claude Code Function Hook Mod (`L0` Payment & x402 Config Guard)
+
+Run `paygate-x402-guard` natively inside Claude Code `2.1.287+` (`CLAUDE_CODE_ENABLE_FUNCTION_HOOKS`) with `L0` zero-network reach to prevent passing 64-hex private keys into `merchant`/`payTo` fields or routing checkouts to EVM burn addresses:
+
+```bash
+claude plugin validate .claude-plugin/plugin.json
+claude --plugin-dir .
 ```
 
 ---
@@ -309,7 +322,7 @@ Want this running for your business without touching servers, RPC failovers, or 
 | **Open-Source Self-Hosted (`MIT`)** | **$0** | Clone this repo, run with FastAPI/uvicorn + `.env`, 0% fees |
 | **24-Hour Impulse Micro-Unlock Pass (50 Calls)** | **$0.50 USDC/USDT** | [Pay $0.50 Base/Polygon USDC/USDT — Instant `cg_live_` Key](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=0.5&network=base&title=ChainGuard+24h+Micro+Unlock+Pass&issue_pass=1&billing_days=1) |
 | **7-Day Starter MCP & Pro API Pass (250 Calls)** | **$2 USDC/USDT** | [Pay $2 Base/Polygon USDC/USDT — Auto-Mints `cg_live_` Key](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=2&network=base&title=ChainGuard+7-Day+Starter+MCP+Pass&issue_pass=1&billing_days=7) |
-| **30-Day Unlimited MCP & Pro API Pass** | **$9 USDC/USDT** | [Pay $9 Base USDC/USDT — Auto-Mints `cg_live_` Key](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=9&network=base&title=30-Day+Unlimited+MCP+%26+Pro+API+Pass&issue_pass=1&billing_days=30) |
+| **30-Day Pro API & MCP Pass (1,000 total calls)** | **$9 USDC/USDT** | [Pay $9 Base USDC/USDT — Auto-Mints `cg_live_` Key](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=9&network=base&title=30-Day+Pro+API+%26+MCP+Pass+1000+Calls&issue_pass=1&billing_days=30) |
 | **Managed Cloud VIP Bot** | **$29 USDT/mo** (7-day free trial) | [Launch Bot Free in 60s](https://chainguard-studio-production.up.railway.app/paygate#setup) |
 | **Lifetime White-Label Bot License** | **$79 USDT** one-time | [Pay $79 Polygon/Base USDT/USDC — Instant Master License Key](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=79&network=polygon&title=PayGate+Lifetime+White-Label+License&issue_pass=1&billing_days=3650) |
 | **Turnkey B2B VIP Gate Deployment (24h)** | **$199 USDT** (`$99` deposit) | [Pay $99 Kickoff Deposit (Polygon)](https://chainguard-studio-production.up.railway.app/paygate/pay?merchant=0x4Ed4D0750453C027FA8398067d5af980Bcc9B6eD&amount=99&network=polygon&title=Turnkey+VIP+Gate+Deployment+50pct+Deposit&issue_pass=1) · [Book B2B Scope](https://chainguard-studio-production.up.railway.app/paygate#b2b) |
